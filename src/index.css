@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Kepler College Design System - Professional Campus Intelligence Dashboard */
+
+@layer base {
+  :root {
+    /* Kepler College Brand Colors */
+    --background: 0 0% 98%;
+    --foreground: 210 11% 15%;
+
+    /* Kepler Green Primary Palette */
+    --primary: 121 68% 45%;
+    --primary-light: 150 45% 35%;
+    --primary-dark: 150 75% 15%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Campus Status Colors */
+    --success: 142 76% 36%;
+    --success-light: 142 69% 45%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 45 93% 47%;
+    --warning-light: 45 86% 55%;
+    --warning-foreground: 0 0% 15%;
+
+    --danger: 0 84% 60%;
+    --danger-light: 0 77% 67%;
+    --danger-foreground: 0 0% 98%;
+
+    /* Interface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+    --card-border: 210 15% 90%;
+
+    --secondary: 210 15% 95%;
+    --secondary-foreground: 210 11% 25%;
+
+    --muted: 210 12% 96%;
+    --muted-foreground: 210 8% 45%;
+
+    --accent: 150 20% 92%;
+    --accent-foreground: 150 60% 20%;
+
+    --border: 210 15% 88%;
+    --input: 210 15% 88%;
+    --ring: 150 60% 25%;
+
+    /* Professional Gradients */
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(121, 67%, 35%) 0%,
+      hsl(114, 75%, 41%, 0.815) 100%
+    );
+    --gradient-card: linear-gradient(
+      135deg,
+      hsl(0, 0%, 100%) 0%,
+      hsl(210, 15%, 98%) 100%
+    );
+    --gradient-status: linear-gradient(
+      90deg,
+      hsl(121, 88%, 45%) 0%,
+      hsl(210, 80%, 49%) 100%
+    );
+
+    /* Professional Shadows */
+    --shadow-card: 0 2px 10px -2px hsl(210, 11%, 15%, 0.08);
+    --shadow-header: 0 2px 20px -4px hsl(210, 11%, 15%, 0.12);
+    --shadow-modal: 0 20px 50px -12px hsl(210, 11%, 15%, 0.25);
+
+    /* Campus Map Colors */
+    --room-available: 142 76% 36%;
+    --room-occupied: 0 84% 60%;
+    --room-soon: 45 93% 47%;
+    --room-unknown: 210 8% 70%;
+
+    --radius: 0.5rem;
+
+    /* Animations */
+    --animate-duration: 300ms;
+    --animate-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 210 15% 8%;
+    --foreground: 210 15% 92%;
+
+    --primary: 150 60% 45%;
+    --primary-light: 150 55% 55%;
+    --primary-dark: 150 65% 35%;
+    --primary-foreground: 210 15% 8%;
+
+    --card: 210 15% 10%;
+    --card-foreground: 210 15% 90%;
+    --card-border: 210 15% 18%;
+
+    --secondary: 210 15% 15%;
+    --secondary-foreground: 210 15% 85%;
+
+    --muted: 210 15% 12%;
+    --muted-foreground: 210 8% 55%;
+
+    --accent: 150 30% 15%;
+    --accent-foreground: 150 60% 80%;
+
+    --border: 210 15% 18%;
+    --input: 210 15% 18%;
+
+    --room-available: 142 70% 45%;
+    --room-occupied: 0 75% 65%;
+    --room-soon: 45 85% 55%;
+    --room-unknown: 210 8% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fix dropdown and overlay z-index issues */
+@layer components {
+  .dropdown-content {
+    @apply z-50 bg-card border border-border shadow-lg;
+  }
+
+  .modal-overlay {
+    @apply z-40;
+  }
+
+  .popover-content {
+    @apply z-50 bg-card border border-border shadow-lg;
+  }
+
+  .dialog-overlay {
+    @apply z-50;
+  }
+
+  .select-content {
+    @apply z-50 bg-card border border-border shadow-lg;
+  }
+
+  .dropdown-menu-content {
+    @apply z-50 bg-card border border-border shadow-lg;
+  }
+
+  /* Ensure all shadcn dropdown components have proper z-index */
+  [data-radix-popper-content-wrapper] {
+    @apply z-50;
+  }
+
+  [data-radix-select-content] {
+    @apply z-50 bg-card;
+  }
+
+  [data-radix-dropdown-menu-content] {
+    @apply z-50 bg-card;
+  }
+
+  [data-radix-popover-content] {
+    @apply z-50 bg-card;
+  }
+
+  [data-radix-dialog-overlay] {
+    @apply z-50;
+  }
+
+  [data-radix-dialog-content] {
+    @apply z-50;
+  }
+
+  /* Nava Cleo Futuristic Styles */
+  .nava-orb {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.5),
+      0 0 60px hsl(var(--primary) / 0.3),
+      inset 0 0 20px hsl(var(--primary-light) / 0.3);
+  }
+
+  .nava-orb-small {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4),
+      0 0 40px hsl(var(--primary) / 0.2),
+      inset 0 0 15px hsl(var(--primary-light) / 0.2);
+  }
+
+  .nava-orb-tiny {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3),
+      inset 0 0 8px hsl(var(--primary-light) / 0.2);
+  }
+
+  .nava-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2),
+      0 0 40px hsl(var(--primary) / 0.1);
+  }
+
+  .nava-chat-glass {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--card) / 0.95) 0%,
+      hsl(var(--card) / 0.9) 100%
+    );
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37),
+      0 0 80px hsl(var(--primary) / 0.15),
+      inset 0 0 60px hsl(var(--primary) / 0.05);
+  }
+
+  .nava-welcome-card {
+    box-shadow: 0 4px 16px hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(var(--primary) / 0.1);
+  }
+
+  .nava-quick-action {
+    box-shadow: 0 2px 8px hsl(var(--primary) / 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nava-quick-action:hover {
+    box-shadow: 0 4px 16px hsl(var(--primary) / 0.15),
+      0 0 20px hsl(var(--primary) / 0.1);
+  }
+
+  .nava-user-message {
+    box-shadow: 0 4px 12px hsl(var(--primary) / 0.3),
+      inset 0 1px 0 hsl(var(--primary-light) / 0.2);
+  }
+
+  .nava-assistant-message {
+    box-shadow: 0 2px 8px hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(var(--primary) / 0.05);
+  }
+
+  .nava-input {
+    box-shadow: inset 0 2px 8px hsl(var(--primary) / 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nava-input:focus {
+    box-shadow: inset 0 2px 8px hsl(var(--primary) / 0.1),
+      0 0 20px hsl(var(--primary) / 0.15);
+  }
+
+  .nava-send-button {
+    box-shadow: 0 4px 12px hsl(var(--primary) / 0.3),
+      inset 0 1px 0 hsl(var(--primary-light) / 0.3);
+  }
+
+  .nava-title {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .nava-messages-area {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(var(--primary) / 0.02) 50%,
+      transparent 100%
+    );
+  }
+
+  /* Holographic gradient background */
+  @keyframes holographic-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+}

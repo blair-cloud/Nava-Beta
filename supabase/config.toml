@@ -1,0 +1,4 @@
+project_id = "xxqafkfwwbboezmwtckc"
+
+[functions.nava-cleo-chat]
+verify_jwt = true
